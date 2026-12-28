@@ -1,0 +1,140 @@
+
+.overlay {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #080b18;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.loader {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.ring {
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #26334d;
+    border-top-color: #00eaff;
+    border-right-color: #8b5cf6;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #00eaff35;
+    animation: rotate 2s linear infinite;
+}
+
+.orbit {
+    position: absolute;
+    inset: 25px 55px;
+    border: 2px solid #00eaff;
+    border-radius: 50%;
+    transform: rotate(45deg);
+    box-shadow: 0 0 15px #00eaff80;
+    animation: orbit 3s linear infinite;
+}
+
+.orbitTwo {
+    position: absolute;
+    inset: 25px 55px;
+    border: 2px solid #a855f7;
+    border-radius: 50%;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #a855f780;
+    animation: orbitReverse 4s linear infinite;
+}
+
+.core {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #111a33;
+    border: 2px solid #00eaff;
+    display: grid;
+    place-items: center;
+    box-shadow:
+            0 0 15px #00eaff,
+            0 0 35px #6366f180,
+            inset 0 0 15px #00eaff50;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.coreLight {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00eaff, #a855f7);
+    box-shadow: 0 0 20px #00eaff;
+}
+
+.title {
+    color: #e0f2fe;
+    font-size: 19px;
+    letter-spacing: 5px;
+    font-weight: 800;
+    text-shadow: 0 0 15px #00eaff80;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+}
+
+.progress span {
+    width: 30px;
+    height: 3px;
+    background: #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+    animation: loading 1s ease-in-out infinite;
+}
+
+.progress span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.progress span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.progress span:nth-child(4) {
+    animation-delay: .45s;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes orbit {
+    to { transform: rotate(405deg); }
+}
+
+@keyframes orbitReverse {
+    to { transform: rotate(-405deg); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+@keyframes loading {
+    0%, 100% { opacity: .25; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring, .orbit, .orbitTwo,
+    .core, .progress span {
+        animation: none;
+    }
+}

@@ -1,0 +1,286 @@
+react toastify
+loader (زیرش بنویس خوش امدید به موو تاپ)
+استفاده از api/route.ts
+ادرس جدید در بالای صفحه
+ساخت صفحه local/profile/[user]
+محتوی داشبورد ادمین طبق جلسه ۳۴
+model -> username email password  photo role  sub  sub_time   برای کاربر
+next auth
+next-iron-session
+cookie & session for user
+تکمیل کامنت ها
+
+
+------------------------------------
+
+
+
+
+
+// معماری
+src/
+│
+├── app/
+│   ├── api/
+│   │   ├── admin/
+│   │   │   └── users/
+│   │   │       └── route.ts
+│   │   ├── auth/
+│   │   │   ├── login/route.ts
+│   │   │   ├── logout/route.ts
+│   │   │   ├── me/route.ts
+│   │   │   └── register/route.ts
+│   │   └── movies/
+│   │       └── route.ts
+│   │
+│   ├── auth/
+│   │   ├── login/page.tsx
+│   │   └── register/page.tsx
+│   │
+│   ├── dashboard/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── loading.tsx
+│   │   └── error.tsx
+│   │
+│   ├── films/
+│   │   ├── [slug]/
+│   │   │   ├── page.tsx
+│   │   │   └── player/page.tsx
+│   │   ├── page.tsx
+│   │   ├── layout.tsx
+│   │   └── error.tsx
+│   │
+│   ├── profile/
+│   │   └── [user]/page.tsx
+│   │
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── loading.tsx
+│   ├── error.tsx
+│   ├── global-error.tsx
+│   └── not-found.tsx
+│
+├── features/
+│   │
+│   ├── auth/
+│   │   ├── api/
+│   │   ├── schemas/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── components/
+│   │   └── hooks/
+│   │
+│   ├── dashboard/
+│   │   ├── components/
+│   │   ├── constants/
+│   │   ├── pages/
+│   │   └── types/
+│   │
+│   ├── users/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── schemas/
+│   │   ├── types/
+│   │   └── pages/
+│   │
+│   ├── films/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── schemas/
+│   │   ├── types/
+│   │   └── pages/
+│   │
+│   ├── sliders/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── schemas/
+│   │   ├── types/
+│   │   └── pages/
+│   │
+│   └── genres/
+│       ├── api/
+│       ├── components/
+│       ├── hooks/
+│       ├── schemas/
+│       ├── types/
+│       └── pages/
+│
+├── components/
+│   ├── ui/
+│   ├── layout/
+│   ├── shared/
+│   └── providers/
+│
+├── context/
+│
+├── hooks/
+│
+├── lib/
+│   ├── api/
+│   ├── auth/
+│   ├── utils/
+│   └── validations/
+│
+├── store/
+│   ├── api/
+│   ├── hooks.ts
+│   ├── store.ts
+│   └── StoreProvider.tsx
+│
+├── constants/
+│
+├── types/
+│
+├── assets/
+│   └── fonts/
+│
+├── styles/
+│   └── globals.css
+│
+└── theme/
+    ├── themes.ts
+    └── tokens.ts
+
+
+
+
+
+
+
+
+src/
+│
+├── app/                       # Next.js App Router
+│   ├── api/                   # BFF Route Handlers
+│   ├── auth/
+│   ├── dashboard/
+│   ├── films/
+│   ├── profile/
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── features/                  # Business Features
+│   ├── auth/
+│   ├── dashboard/
+│   ├── users/
+│   ├── films/
+│   ├── sliders/
+│   └── genres/
+│
+├── components/                # Reusable UI
+│   ├── ui/
+│   ├── layout/
+│   └── providers/
+│
+├── lib/                       # Infrastructure & Utilities
+│   ├── api/
+│   ├── auth/
+│   └── utils/
+│
+├── store/                     # Redux Store
+│   ├── api/
+│   ├── hooks.ts
+│   ├── store.ts
+│   └── StoreProvider.tsx
+│
+├── hooks/                     # Global React Hooks
+├── types/                     # Global Shared Types
+├── constants/                 # Global Constants
+├── assets/
+├── styles/
+└── theme/
+
+
+
+
+
+
+
+
+
+features/users/
+│
+├── api/
+│   └── usersApi.ts
+│
+├── components/
+│   ├── UserForm.tsx
+│   ├── UsersTable.tsx
+│   └── UserRoleBadge.tsx
+│
+├── hooks/
+│
+├── schemas/
+│   ├── create-user.schema.ts
+│   └── update-user.schema.ts
+│
+├── types/
+│   ├── user.types.ts
+│   └── user-api.types.ts
+│
+├── pages/
+│   ├── CreateUserPage.tsx
+│   └── UsersListPage.tsx
+│
+└── index.ts
+
+
+
+
+
+
+
+
+برای پروژه Movinama، پیشنهاد قطعی من ذخیره Watchlist در دیتابیس Laravel است؛ اما در کنار آن از Redux Toolkit و createEntityAdapter هم استفاده می‌کنیم.
+
+این انتخاب هم استانداردتر است و هم برای رزومه ارزش بیشتری دارد.
+مقایسه دو روش
+معیار	فقط localStorage	دیتابیس Laravel
+باقی ماندن بعد از Refresh	بله	بله
+دسترسی از دستگاه دیگر	خیر	بله
+همگام‌سازی با حساب کاربری	خیر	بله
+نیاز به احراز هویت	خیر	بله
+پیاده‌سازی ساده	ساده‌تر	پیچیده‌تر
+مناسب پروژه واقعی	برای امکانات مهمان	بله
+معماری پیشنهادی من برای Movinama
+بهترین حالت، ترکیب هر دو روش است:
+Laravel Database
+
+منبع اصلی و دائمی Watchlist کاربران واردشده
+
+دریافت و همگام‌سازی اطلاعات
+
+Redux Toolkit + createEntityAdapter
+
+مدیریت وضعیت نرمال‌شده و سریع در رابط کاربری
+
+ذخیره محلی فقط برای مهمان‌ها
+
+localStorage
+
+نگهداری Watchlist کاربران مهمان و انتقال آن به حساب کاربری بعد از ورود
+
+
+چرا این روش برای رزومه بهتر است؟
+چون در یک Feature واقعی می‌توانی کاربرد این موارد را نشان بدهی:
+- Redux Toolkit Slice
+- createEntityAdapter
+- createSelector و Selectorهای اختصاصی
+- localStorage Persistence
+- RTK Query
+- API Integration
+- Authentication
+- Guest-to-User Data Synchronization
+- جلوگیری از داده‌های تکراری
+این‌ها ابزارهایی هستند که در کنار هم یک قابلیت واقعی و قابل دفاع ایجاد می‌کنند، نه صرفاً چند تکنولوژی که به پروژه اضافه شده‌اند.
+تصمیم نهایی
+پیشنهاد من
+ دیتابیس Laravel برای کاربران واردشده + localStorage برای مهمان‌ها + Redux Toolkit برای مدیریت وضعیت فرانت‌اند.
+
+یک نکته هم مهم است: چون قبلاً جدول Watchlist و APIهای Laravel را ساخته‌ای، نیازی نیست دوباره آن بخش را پیاده‌سازی کنیم.
+
+قدم بعدی: ساخت Slice و Selectorها بر اساس Typeهای واقعی فیلم و API فعلی Movinama، بدون تغییر معماری موجود پروژه.

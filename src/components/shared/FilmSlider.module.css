@@ -1,0 +1,7 @@
+.film_card{
+    height: auto;
+}
+
+.film_card .ant-card-body{
+    padding: 0 !important;
+}
