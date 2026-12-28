@@ -280,9 +280,11 @@ npm run start
 npm run lint
 ```
 
-## 🔗 Related Project
+## 🔗 Related Projects
 
-Movinama Backend: `<BACKEND_REPOSITORY_URL>`
+- **Backend (Laravel API):** [Movinama API](https://github.com/devamirsadeghian/movinama_api)
+- **Frontend (Next.js):** [Movinama Frontend](https://github.com/devamirsadeghian/Movinama-Frontend)
+
 
 ## 📄 License
 
